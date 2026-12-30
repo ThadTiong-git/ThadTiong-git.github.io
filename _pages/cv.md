@@ -115,7 +115,7 @@ De La Salle University, Philippines, May to July 2023
 
 ### Earlier
 
-- **Honorable Mention**, 19th DSP Creative Design Competition: [OmniSense](/portfolio/omnisense/)
+- **Honorable Mention**, 19th DSP Creative Design Competition
 
 ## Academic honors
 

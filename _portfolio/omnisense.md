@@ -25,7 +25,6 @@ OmniSense is a human-skin-inspired visuotactile sensor that captures force, text
 ## Awards
 
 - 1st Place, Best AI Awards, Ministry of Economic Affairs, Taiwan (2025)
-- Honorable Mention, 19th DSP Creative Design Competition
 
 ## Patent
 
