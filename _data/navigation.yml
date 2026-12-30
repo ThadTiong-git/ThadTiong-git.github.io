@@ -1,0 +1,13 @@
+main:
+  - title: "Projects"
+    url: /portfolio/
+  - title: "Publications"
+    url: /publications/
+  - title: "Patents"
+    url: /patents/
+  - title: "Awards"
+    url: /awards/
+  - title: "Talks"
+    url: /talks/
+  - title: "CV"
+    url: /cv/
