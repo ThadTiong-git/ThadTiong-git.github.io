@@ -1,6 +1,6 @@
 ---
 title: 'AirClicker & AirPen'
-excerpt: "Two small Bluetooth motion controllers: a finger-worn presentation clicker and a pen for drawing on an on-screen whiteboard.<br/><img src='/images/airclicker-ring-model.png' alt='3D model of the AirClicker ring enclosure, from two sides'>"
+excerpt: "Two small Bluetooth motion controllers: a finger-worn presentation clicker and a pen for drawing on an on-screen whiteboard.<br/><img src='/images/airclicker-airpen.jpg' alt='AirClicker (left) and AirPen (right) prototypes'>"
 collection: portfolio
 permalink: /portfolio/airclicker-airpen/
 redirect_from:
@@ -36,4 +36,10 @@ It runs on the real board. Tracing by hand and battery use are still being teste
 
 ## Images
 
+![AirClicker (left) and AirPen (right) prototypes](/images/airclicker-airpen.jpg)
+
+*The prototypes: AirClicker on the left, AirPen on the right.*
+
 ![3D model of the AirClicker ring enclosure, from two sides](/images/airclicker-ring-model.png)
+
+*3D model of the AirClicker ring enclosure.*
