@@ -1,6 +1,6 @@
 ---
 title: 'Magnified Touch'
-excerpt: "Motion magnification that helps a tactile sensor tell force levels apart.<br/><img src='/images/magnified-touch-setup.png' alt='Test stand used to collect the Magnified Touch data'>"
+excerpt: "Motion magnification that helps a tactile sensor tell force levels apart.<br/><img src='/images/magnified-touch-overview.jpg' alt='Magnified Touch: the magnification methods compared, with classification results'>"
 collection: portfolio
 permalink: /portfolio/magnified-touch/
 ---
@@ -20,5 +20,7 @@ The best method, dense optical flow, raised the force-classification score (macr
 - [Magnified Touch: A Motion Magnification Framework for Enhancing Visuotactile Data](/publication/2026-11-17-magnified-touch), 2026
 
 ## Images
+
+![Magnified Touch: the magnification methods compared, with classification results](/images/magnified-touch-overview.jpg)
 
 ![Test stand used to collect the Magnified Touch data](/images/magnified-touch-setup.png)

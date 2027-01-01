@@ -1,6 +1,6 @@
 ---
 title: 'Music Tactalizer'
-excerpt: "A wearable that turns music into touch.<br/><img src='/images/music-tactalizer.png' alt='Music Tactalizer glove, app and vibrotactile modules'>"
+excerpt: "A wearable that turns music into touch.<br/><img src='/images/music-tactalizer-overview.jpg' alt='Music Tactalizer: the glove and app, pitch comparison and rendering algorithm'>"
 collection: portfolio
 permalink: /portfolio/music-tactalizer/
 ---
@@ -18,6 +18,6 @@ Music Tactalizer is a wearable that renders pitch, rhythm and melody as touch. R
 
 ## Images
 
-![Music Tactalizer glove, app and vibrotactile modules](/images/music-tactalizer.png)
+![Music Tactalizer: the glove and app, pitch comparison and rendering algorithm](/images/music-tactalizer-overview.jpg)
 
-Figure from our IS3C 2025 paper, © 2025 IEEE.
+Includes figures from our IS3C 2025 paper, © 2025 IEEE.

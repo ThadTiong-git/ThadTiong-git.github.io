@@ -1,6 +1,6 @@
 ---
 title: 'OmniSense'
-excerpt: "A human-skin-inspired sensor that captures force, texture and temperature.<br/><img src='/images/omnisense-v2-overview.png' alt='OmniSense v2 structure and sensing functions'>"
+excerpt: "A human-skin-inspired sensor that captures force, texture and temperature.<br/><img src='/images/omnisense-modalities.jpg' alt='OmniSense sensing modes: force, temperature, surface imaging, 3D reconstruction and applications'>"
 collection: portfolio
 permalink: /portfolio/omnisense/
 ---
@@ -34,6 +34,6 @@ Multi-Modal Visuotactile Sensing Module, Taiwan patent I929955, granted June 21,
 
 ## Images
 
-![OmniSense v2 structure and sensing functions](/images/omnisense-v2-overview.png)
+![OmniSense sensing modes: force, temperature, surface imaging, 3D reconstruction and applications](/images/omnisense-modalities.jpg)
 
-![OmniSense v1 sensing functions](/images/omnisense-v1-overview.png)
+![OmniSense v2 structure, layers and sensing functions](/images/omnisense-v2-design.jpg)

@@ -1,6 +1,6 @@
 ---
 title: 'Daily Hanzi Wallpaper'
-excerpt: "An Android app that puts a new Chinese vocabulary word on the lock screen each day."
+excerpt: "An Android app that puts a new Chinese vocabulary word on the lock screen each day.<br/><img src='/images/daily-hanzi-screens.jpg' alt='Daily Hanzi Wallpaper on the lock screen, with its settings and preview screens'>"
 collection: portfolio
 permalink: /portfolio/daily-hanzi-wallpaper/
 ---
@@ -15,3 +15,7 @@ Daily Hanzi Wallpaper is an Android app that puts a new Chinese vocabulary card 
 ## My part
 
 **Personal project.** I worked on it alone and built the code with AI coding tools.
+
+## Images
+
+![Daily Hanzi Wallpaper on the lock screen, with its settings and preview screens](/images/daily-hanzi-screens.jpg)

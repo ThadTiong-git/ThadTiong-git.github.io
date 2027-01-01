@@ -1,6 +1,6 @@
 ---
 title: 'ConTact'
-excerpt: "A handheld controller that turns wrist rehabilitation into a game.<br/><img src='/images/contact.png' alt='ConTact controller with the ReelEase game'>"
+excerpt: "A handheld controller that turns wrist rehabilitation into a game.<br/><img src='/images/contact-overview.jpg' alt='ConTact overview: the controller, the ReelEase game and the therapist portal'>"
 collection: portfolio
 permalink: /portfolio/contact/
 ---
@@ -31,4 +31,10 @@ Handheld Rehabilitation Control Device Applied to Hand Sensory Re-education and 
 
 ## Images
 
-![ConTact controller with the ReelEase game](/images/contact.png)
+![ConTact overview: the controller, the ReelEase game and the therapist portal](/images/contact-overview.jpg)
+
+![ConTact platform: portal, gameplay, hardware, and motion and tactile feedback](/images/contact-platform.jpg)
+
+![ConTact hardware: dimensions, components and specifications](/images/contact-hardware.jpg)
+
+![ReelEase game: the login screen and core gameplay loop](/images/contact-gameplay.jpg)

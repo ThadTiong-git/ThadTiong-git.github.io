@@ -1,6 +1,6 @@
 ---
 title: 'CuTouch'
-excerpt: "A fingertip training system for people with reduced touch sensitivity.<br/><img src='/images/cutouch-device.png' alt='CuTouch device and mobile app'>"
+excerpt: "A fingertip training system for people with reduced touch sensitivity.<br/><img src='/images/cutouch-overview.jpg' alt='CuTouch device, mobile app and vibrotactile exercises'>"
 collection: portfolio
 permalink: /portfolio/cutouch/
 ---
@@ -29,4 +29,4 @@ Fingertip Training Device and Training Method, Taiwan patent I919658, granted Ma
 
 ## Images
 
-![CuTouch device and mobile app](/images/cutouch-device.png)
+![CuTouch device, mobile app and vibrotactile exercises](/images/cutouch-overview.jpg)

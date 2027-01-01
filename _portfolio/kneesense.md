@@ -1,6 +1,6 @@
 ---
 title: 'KneeSense'
-excerpt: "A wearable that estimates knee angle continuously from tactile images.<br/><img src='/images/kneesense-prototype.png' alt='KneeSense prototype worn on the knee'>"
+excerpt: "A wearable that estimates knee angle continuously from tactile images.<br/><img src='/images/kneesense-overview.jpg' alt='KneeSense overview: the wearable, the processing steps and the results'>"
 collection: portfolio
 permalink: /portfolio/kneesense/
 ---
@@ -31,5 +31,9 @@ In a feasibility study with one participant, the model estimated knee angle with
 A Taiwan patent application for KneeSense was approved in November 2026. The certificate is pending.
 
 ## Images
+
+![KneeSense overview: the wearable, the processing steps and the results](/images/kneesense-overview.jpg)
+
+![KneeSense design stages: MVP, working prototype and user-ready design](/images/kneesense-design-stages.jpg)
 
 ![KneeSense prototype worn on the knee](/images/kneesense-prototype.png)

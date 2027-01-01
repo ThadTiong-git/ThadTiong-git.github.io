@@ -1,6 +1,6 @@
 ---
 title: 'Haptic Gloves (HAPLOS)'
-excerpt: "Haptic gloves that add fingertip feedback to virtual reality.<br/><img src='/images/haplos-hardware.png' alt='Glove hardware and tactile pin array'>"
+excerpt: "Haptic gloves that add fingertip feedback to virtual reality.<br/><img src='/images/haplos-overview.jpg' alt='HAPLOS glove, controller board and tactile pin array, with the industrial and medical VR training'>"
 collection: portfolio
 permalink: /portfolio/haplos/
 ---
@@ -18,7 +18,7 @@ These pin-array gloves give fingertip feedback in virtual reality. They were use
 
 ## Images
 
-![Glove hardware and tactile pin array](/images/haplos-hardware.png)
+![HAPLOS glove, controller board and tactile pin array, with the industrial and medical VR training](/images/haplos-overview.jpg)
 
 ![Gloves in the medical training environment](/images/haplos-medical-vr.png)
 
