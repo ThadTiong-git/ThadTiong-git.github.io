@@ -23,7 +23,7 @@ I'm building a career as an R&D engineer in human experience technology, with to
 - [KeyTap (Formerly CuTouch-I)](/portfolio/keytap/): a five-finger gaming device that synchronizes sound, sight and touch.
 - [Haptic Gloves (HAPLOS)](/portfolio/haplos/): haptic gloves that add fingertip feedback to virtual reality.
 - [TactiSync](/portfolio/tactisync/): touch feedback for robot-assisted surgery and remote operation.
-- [TeleTex](/portfolio/teletex/): a visuotactile sensor that attaches to a smartphone.
+- [TeleTex](/portfolio/teletex/): a system that captures a textile's texture with a phone and lets someone elsewhere see and feel it.
 
 ### Projects I contributed to
 

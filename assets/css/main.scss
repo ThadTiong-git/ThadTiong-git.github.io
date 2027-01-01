@@ -36,3 +36,18 @@
     "layout/archive",
     "layout/sidebar"
 ;
+
+/* Compact author panel, leaving more room for the page content */
+@media (min-width: 925px) {
+  .sidebar {
+    width: 130px;
+
+    .author__avatar img { max-width: 72px; padding: 3px; }
+    .author__name { font-size: 0.95em; line-height: 1.25; margin: 6px 0 4px; }
+    .author__bio { font-size: 0.75em; line-height: 1.35; margin: 0 0 8px; }
+    .author__urls li, .author__urls a { font-size: 12px; line-height: 1.4; margin-bottom: 2px; }
+    .icon-pad-right { padding-right: 4px; }
+  }
+
+  .archive, .page { float: right; width: calc(100% - 155px); padding-left: 0; }
+}
