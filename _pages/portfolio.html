@@ -16,6 +16,6 @@ author_profile: true
 {% for u in urls %}{% for post in site.portfolio %}{% if post.url == u %}{% include archive-single.html %}{% endif %}{% endfor %}{% endfor %}
 
 <h2>Personal projects</h2><hr />
-{% assign urls = "/portfolio/smart-inhaler/,/portfolio/airclicker/,/portfolio/airpen/,/portfolio/daily-hanzi-wallpaper/,/portfolio/desk-clock/,/portfolio/personal-finance-tracker/,/portfolio/electronics-experiments/" | split: "," %}
+{% assign urls = "/portfolio/smart-inhaler/,/portfolio/airclicker-airpen/,/portfolio/daily-hanzi-wallpaper/,/portfolio/desk-clock/,/portfolio/personal-finance-tracker/,/portfolio/electronics-experiments/" | split: "," %}
 {% for u in urls %}{% for post in site.portfolio %}{% if post.url == u %}{% include archive-single.html %}{% endif %}{% endfor %}{% endfor %}
 

@@ -37,8 +37,7 @@ I'm building a career as an R&D engineer in human experience technology, with to
 ### Personal projects
 
 - [Smart Inhaler](/portfolio/smart-inhaler/): a reusable herbal inhaler, still in progress.
-- [AirClicker](/portfolio/airclicker/): a finger-worn Bluetooth presentation clicker controlled by taps and flicks.
-- [AirPen](/portfolio/airpen/): a one-switch Bluetooth pen for drawing on an on-screen whiteboard.
+- [AirClicker & AirPen](/portfolio/airclicker-airpen/): a finger-worn presentation clicker and a one-switch pen for drawing on an on-screen whiteboard, both over Bluetooth.
 - [Daily Hanzi Wallpaper](/portfolio/daily-hanzi-wallpaper/): an Android app that puts a new Chinese vocabulary word on the lock screen each day.
 - [Animated Desk Clock](/portfolio/desk-clock/): an animated clock on a small ESP32 display.
 - [Personal Finance Tracker](/portfolio/personal-finance-tracker/): a Flutter app for tracking expenses, wallets and cash flow.

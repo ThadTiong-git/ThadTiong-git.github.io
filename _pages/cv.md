@@ -67,8 +67,7 @@ De La Salle University, Philippines, May to July 2023
 ## Personal projects
 
 - [Smart Inhaler](/portfolio/smart-inhaler/)
-- [AirClicker](/portfolio/airclicker/)
-- [AirPen](/portfolio/airpen/)
+- [AirClicker & AirPen](/portfolio/airclicker-airpen/)
 - [Daily Hanzi Wallpaper](/portfolio/daily-hanzi-wallpaper/)
 - [Animated Desk Clock](/portfolio/desk-clock/)
 - [Personal Finance Tracker](/portfolio/personal-finance-tracker/)
