@@ -11,6 +11,10 @@ author_profile: true
 
 {% include base_path %}
 
+{% assign journal_count = site.publications | where: "category", "manuscripts" | size %}
+{% assign conference_count = site.publications | where: "category", "conferences" | size %}
+<p><strong>{{ site.publications | size }} publications in total:</strong> {{ journal_count }} journal articles and {{ conference_count }} conference papers.</p>
+
 <!-- New style rendering if publication categories are defined -->
 {% if site.publication_category %}
   {% for category in site.publication_category  %}
@@ -20,7 +24,8 @@ author_profile: true
         {% continue %}
       {% endif %}
       {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
+        {% assign category_count = site.publications | where: "category", category[0] | size %}
+        <h2>{{ category[1].title }} ({{ category_count }})</h2><hr />
         {% assign title_shown = true %}
       {% endunless %}
       {% include archive-single.html %}

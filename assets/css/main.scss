@@ -51,3 +51,9 @@
 
   .archive, .page { float: right; width: calc(100% - 155px); padding-left: 0; }
 }
+
+/* Patents: two side by side on wider screens, one per row on phones */
+.patent-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5em; margin: 1em 0 2em; }
+.patent-card p { margin: 0 0 0.5em; font-size: 0.85em; }
+.patent-card img { display: block; width: 100%; max-height: 440px; object-fit: contain; background: #fff; border-radius: 4px; }
+@media (min-width: 600px) { .patent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
