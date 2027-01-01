@@ -8,7 +8,7 @@ redirect_from:
   - /portfolio/airpen/
 ---
 
-AirClicker and AirPen are two small Bluetooth controllers that turn hand movement into computer input. AirClicker is worn on the finger and changes slides. AirPen is held like a pen and draws on an on-screen whiteboard.
+AirClicker and AirPen are two small Bluetooth controllers that turn hand movement into computer input. AirClicker is worn on the finger and changes slides. AirPen has one switch and draws on an on-screen whiteboard.
 
 Both use a Seeed XIAO nRF54LM20A Sense board and a small battery. The computer sees them as standard input devices, so they need no extra driver.
 
