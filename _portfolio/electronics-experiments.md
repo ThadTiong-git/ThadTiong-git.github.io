@@ -1,6 +1,6 @@
 ---
 title: 'Electronics Experiments'
-excerpt: "Small builds for learning sensors, wireless and displays.<br/><img src='/images/nfc-writer-case-model.png' alt='3D model of the NFC writer case'>"
+excerpt: "Small builds for learning sensors, wireless and displays."
 collection: portfolio
 permalink: /portfolio/electronics-experiments/
 ---
