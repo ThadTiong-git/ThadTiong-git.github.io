@@ -1,6 +1,6 @@
 ---
 title: 'KeyTap (Formerly CuTouch-I)'
-excerpt: "A five-finger gaming device that synchronizes sound, sight and touch.<br/><img src='/images/keytap-device.png' alt='KeyTap device, labeled with its earlier name CuTouch-I'>"
+excerpt: "A five-finger gaming device that synchronizes sound, sight and touch.<br/><img src='/images/keytap-overview.jpg' alt='KeyTap overview: the five-finger controller, its dimensions and current results'>"
 collection: portfolio
 permalink: /portfolio/keytap/
 ---
@@ -19,4 +19,4 @@ A version for hand rehabilitation was part of CSME 2026.
 
 ## Images
 
-![KeyTap device, labeled with its earlier name CuTouch-I](/images/keytap-device.png)
+![KeyTap overview: the five-finger controller, its dimensions and current results](/images/keytap-overview.jpg)
