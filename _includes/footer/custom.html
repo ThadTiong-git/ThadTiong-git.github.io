@@ -43,9 +43,7 @@
     var t = "Switch to the " + names[next()] + " palette";
     b.title = t; b.setAttribute("aria-label", t);
   }
-  b.addEventListener("click", function (e) {
-    /* The surrounding item switches dark and light mode, so keep this click to itself */
-    e.stopPropagation();
+  b.addEventListener("click", function () {
     var to = current = next();
     try { localStorage.setItem("palette", to); } catch (err) {}
     fadeLook(function () {

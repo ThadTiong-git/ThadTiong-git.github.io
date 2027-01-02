@@ -258,10 +258,7 @@ body { padding-top: 58px; }
 .greedy-nav .visible-links #theme-toggle > #palette-toggle { margin-left: 0.6rem; }
 @media (min-width: 925px) { .greedy-nav .visible-links a { margin-left: 0.7rem; margin-right: 0.7rem; } }
 
-/* Question search, opened from the left panel */
-.ask-open { display: block; width: 100%; margin: 0.9em 0 0; padding: 0.55em 0.2em; white-space: nowrap; border: 1px solid var(--look-accent); border-radius: 10px; background: var(--look-card); color: var(--global-link-color); font-family: inherit; font-size: 0.75em; font-weight: bold; line-height: 1.35; text-align: center; cursor: pointer; }
-.ask-open[hidden] { display: none; }
-.ask-open:hover { box-shadow: var(--look-shadow); color: var(--global-link-color-hover); }
+/* The chat, opened from the corner button or a koi */
 .ask { position: fixed; z-index: 30; left: 12px; bottom: 12px; display: flex; flex-direction: column; width: 370px; height: min(600px, calc(100vh - 90px)); height: min(600px, calc(100dvh - 90px)); border: 1px solid var(--look-accent); border-radius: 14px; background: var(--global-bg-color); color: var(--global-text-color); box-shadow: 0 14px 44px rgba(0, 0, 0, 0.3); overflow: hidden; font-size: 0.8rem; line-height: 1.5; animation: ask-in 0.22s ease-out; }
 .ask[hidden], .ask [hidden] { display: none; }
 @keyframes ask-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -290,9 +287,8 @@ body { padding-top: 58px; }
 .ask .ask__note { margin: 0; padding: 0 1em 0.7em; color: var(--global-text-color-light); font-size: 0.85em; }
 .ask__status:not(:empty) { display: block; color: var(--global-link-color); font-weight: bold; }
 @media (max-width: 599px) { .ask { left: 8px; right: 8px; bottom: 8px; width: auto; height: min(560px, calc(100vh - 74px)); height: min(560px, calc(100dvh - 74px)); } }
-@media (max-width: 924px) { .ask-open { width: auto; margin-top: 0.8em; padding: 0.6em 1.1em; } }
 @media (prefers-reduced-motion: reduce) { .ask { animation: none; } }
-@media print { .ask, .ask-open { display: none; } }
+@media print { .ask { display: none; } }
 
 /* Flowcharts on the Mini AI Chatbot page */
 .page__content .flow { max-width: 640px; margin: 1.2em 0 1.8em; padding: 0; list-style: none; text-align: center; }
@@ -370,22 +366,56 @@ body { padding-top: 58px; }
 /* Coffee palette, light mode: solid areas are beige with dark text */
 html[data-palette="coffee"]:not([data-theme="dark"]) :is(.ask .ask__q, .ask__form button) { background: #d9c09c; color: #1f1813; }
 
-/* Light and dark mode slider: the knob carries a sun or a moon and glides across the track */
-.greedy-nav .visible-links #theme-toggle > #theme-switch { width: auto; padding: 0.25rem 0; }
-.greedy-nav .visible-links #theme-toggle > #theme-switch::before { display: none; }
+/* Tighter top bar on very small phones */
 @media (max-width: 400px) {
   .greedy-nav .visible-links .masthead__menu-item--lg { padding-right: 0.3rem; }
   .greedy-nav .visible-links .masthead__menu-item--lg a { margin-right: 0.3rem; }
   .greedy-nav .visible-links #theme-toggle > #theme-switch { margin-left: 0.3rem; }
   .greedy-nav .visible-links #theme-toggle > #palette-toggle { margin-left: 0.3rem; }
 }
-.theme-track { display: block; box-sizing: border-box; width: 2.6rem; height: 1.45rem; padding: 2px; border: 1px solid var(--look-accent); border-radius: 999px; background: var(--look-card); }
-.theme-knob { display: flex; align-items: center; justify-content: center; width: calc(1.45rem - 6px); height: calc(1.45rem - 6px); border-radius: 50%; background: var(--global-link-color); color: var(--global-bg-color); font-size: 0.68rem; line-height: 1; }
-html[data-theme="dark"] .theme-knob { transform: translateX(1.15rem); }
-html[data-palette="coffee"]:not([data-theme="dark"]) .theme-knob { background: #d9c09c; color: #1f1813; }
-#theme-switch:hover .theme-track { box-shadow: 0 0 0 1px var(--look-accent); }
-#theme-switch.slides .theme-knob { transition: transform 0.4s ease; }
-/* During the page fade the knob moves on its own, so it slides instead of fading */
-html.look-fading .theme-knob { view-transition-name: theme-knob; }
-::view-transition-group(theme-knob) { animation-duration: 0.45s; animation-timing-function: ease-in-out; }
-@media (prefers-reduced-motion: reduce) { #theme-switch.slides .theme-knob { transition: none; } }
+
+/* The koi and the chat button (_includes/koi.html, assets/js/koi.js). They wear each palette's colors. */
+:root { --koi-a: #2fb3cf; --koi-b: #14708c; --koi-c: #e3f7fb; --koi-o: #0e3d4d; }
+html[data-palette="red"] { --koi-a: #f4703f; --koi-b: #c52a3c; --koi-c: #ffeedd; --koi-o: #5b1a22; }
+html[data-palette="coffee"] { --koi-a: #c99d66; --koi-b: #8f6a41; --koi-c: #fdf4e4; --koi-o: #3a2a1e; }
+.koi-a { fill: var(--koi-a); } .koi-b { fill: var(--koi-b); } .koi-c { fill: var(--koi-c); } .koi-eye { fill: var(--koi-o); }
+.koi-line { fill: none; stroke: var(--koi-o); stroke-width: 1.5; stroke-linecap: round; }
+.koi-edge { stroke: var(--koi-o); stroke-width: 2; stroke-linejoin: round; }
+.koi { position: fixed; z-index: 15; left: -49px; top: -32px; width: 92.4px; height: 64.4px; transform-origin: 49px 32px; pointer-events: none; will-change: transform; }
+/* The second and third koi wear the same colors the other way around */
+.koi-2 .koi-c { fill: var(--koi-a); } .koi-2 .koi-a { fill: var(--koi-c); }
+.koi-3 .koi-a { fill: var(--koi-b); }
+.koi svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.koi-grip { fill: transparent; pointer-events: all; cursor: grab; touch-action: none; }
+.koi--held .koi-grip { cursor: grabbing; }
+/* While it dives under text, clicks go to the text */
+.koi--deep .koi-grip { pointer-events: none; }
+.pond { position: fixed; z-index: 29; left: calc(max(0px, (100vw - var(--wide)) / 2) + 1rem); bottom: 1rem; display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 2.5rem; margin: 0; padding: 0.4em 1.1em; border: 1px solid var(--look-accent); border-radius: 999px; background: var(--global-bg-color); color: var(--global-link-color); font-family: inherit; font-size: 0.72rem; font-weight: bold; line-height: 1.2; white-space: nowrap; cursor: pointer; }
+.pond[hidden] { display: none; }
+.pond:hover { color: var(--global-link-color-hover); box-shadow: var(--look-shadow); }
+.pond:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* Keep the foot of the page clear of the chat button */
+@media (min-width: 925px) { .page__footer footer { padding-left: 10.75rem; } }
+@media (max-width: 924px) {
+  .pond { left: auto; right: 0.8rem; bottom: 0.8rem; min-height: 3rem; }
+  .pond--quiet:not(:focus-visible) { min-width: 3rem; }
+  .pond--quiet:not(:focus-visible) .pond__more { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .page__footer footer { padding-bottom: 4.5rem; }
+}
+@media print { .koi, .pond { display: none; } }
+/* The fish button: the number shows how many. It appears only where the koi can swim */
+.greedy-nav .visible-links #theme-toggle > #koi-toggle { position: relative; margin: 0 0.4rem 0 0.6rem; }
+#koi-toggle svg { flex: none; width: 1.7rem; height: 1.7rem; margin: -0.35rem 0; overflow: visible; }
+#koi-toggle .koi-edge { stroke-width: 3; }
+#koi-toggle[data-count="0"] svg { opacity: 0.6; filter: grayscale(1); }
+#koi-toggle::after { content: attr(data-count); position: absolute; right: -0.5em; bottom: 0; font: bold 0.62rem/1 Roboto, sans-serif; }
+@media (max-width: 767px), (prefers-reduced-motion: reduce) { .greedy-nav .visible-links #theme-toggle > #koi-toggle { display: none; } }
+/* While the page fades to new colors, the koi stay out of the picture that fades, so they keep swimming and recolor on their own */
+.koi path { transition: fill 0.9s ease-in-out, stroke 0.9s ease-in-out; }
+html.look-fading .koi { view-transition-name: var(--koi-name); }
+::view-transition-group(koi-1), ::view-transition-new(koi-1) { animation: none; }
+::view-transition-old(koi-1) { display: none; }
+::view-transition-group(koi-2), ::view-transition-new(koi-2) { animation: none; }
+::view-transition-old(koi-2) { display: none; }
+::view-transition-group(koi-3), ::view-transition-new(koi-3) { animation: none; }
+::view-transition-old(koi-3) { display: none; }

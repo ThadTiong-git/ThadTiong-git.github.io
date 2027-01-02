@@ -37,7 +37,8 @@ function setTheme(theme) {
     $("html").removeAttr("data-theme");
     $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
   }
-  $("#theme-switch").attr("aria-checked", use_theme === "dark");
+  const label = "Switch to " + (use_theme === "dark" ? "light" : "dark") + " mode";
+  $("#theme-switch").attr({ "aria-label": label, title: label });
 }
 
 // Toggle the theme manually
@@ -45,7 +46,6 @@ function toggleTheme() {
   const current_theme = $("html").attr("data-theme");
   const new_theme = current_theme === "dark" ? "light" : "dark";
   localStorage.setItem("theme", new_theme);
-  $("#theme-switch").addClass("slides");
   fadeLook(function () {
     setTheme(new_theme);
     redrawPlotly();
@@ -165,7 +165,7 @@ $(document).ready(function () {
         });
 
   // Enable the theme toggle
-  $('#theme-toggle').on('click', toggleTheme);
+  $('#theme-switch').on('click', toggleTheme);
 
   // Enable the sticky footer
   var bumpIt = function () {

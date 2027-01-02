@@ -5,7 +5,7 @@ collection: portfolio
 permalink: /portfolio/mini-ai-chatbot/
 ---
 
-A very small AI model that answers questions about my work and holds simple conversations. You can try it on this site: press **Ask about my work** in the left panel.
+A very small AI model that answers questions about my work and holds simple conversations. You can try it on this site: press **Ask about my work** in the bottom corner.
 
 It is trained from scratch, and only on my professional information. It runs in the visitor's browser, without an outside AI service, so questions stay on the visitor's device.
 

@@ -1,4 +1,4 @@
-/* "Ask about my work": opens from the left panel. A mini AI chatbot (assets/mini) answers on the visitor's device.
+/* "Ask about my work": opens from the corner button or a koi. A mini AI chatbot (assets/mini) answers on the visitor's device.
    When it has no answer, the visitor can search the site's text instead (assets/ask, a larger download that only starts on that click). */
 (function () {
   "use strict";
