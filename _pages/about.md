@@ -41,6 +41,7 @@ I'm building a career as an R&D engineer in human experience technology, with to
 - [Daily Hanzi Wallpaper](/portfolio/daily-hanzi-wallpaper/): an Android app that puts a new Chinese vocabulary word on the lock screen each day.
 - [Animated Desk Clock](/portfolio/desk-clock/): an animated clock on a small ESP32 display.
 - [Personal Finance Tracker](/portfolio/personal-finance-tracker/): a Flutter app for tracking expenses, wallets and cash flow.
+- [Mini AI Chatbot](/portfolio/mini-ai-chatbot/): a tiny AI model, trained from scratch, that answers questions about my work on this site.
 - [Electronics Experiments](/portfolio/electronics-experiments/): small builds for learning sensors, wireless and displays.
 
 ## More

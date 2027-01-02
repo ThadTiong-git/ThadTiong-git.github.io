@@ -1,0 +1,12 @@
+<ol class="flow" aria-label="How the chatbot answers a question">
+<li class="flow__end"><strong>A visitor asks a question</strong></li>
+<li><strong>Clean up</strong><span>Fix close misspellings, recognize project names and reduce words to simple forms</span></li>
+<li><strong>Add memory</strong><span>Attach the last topic and the last kind of question, so "it" and "the first one" make sense</span></li>
+<li><strong>Transformer model</strong><span>Predict the kind of question, the project or skill it is about, and the reply, one word at a time. Only sentences checked in advance are allowed.</span></li>
+<li class="flow__ask"><strong>Is the model confident enough?</strong></li>
+<li class="flow__split">
+<div><em>Yes</em><strong>Fill in the facts</strong><span>Names, numbers and dates come from the fact sheet. If it doesn't know a word in the question, it says so.</span></div>
+<div><em>No</em><strong>Try again in parts</strong><span>Read a long message piece by piece. If it is still unsure, ask the visitor to rephrase and offer a search of the site's text.</span></div>
+</li>
+<li class="flow__end"><strong>Show the reply with links to the pages</strong><span>Remember the topic for the next question</span></li>
+</ol>

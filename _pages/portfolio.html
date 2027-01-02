@@ -33,7 +33,7 @@ author_profile: true
 </div>
 
 <h2>Personal projects</h2><hr />
-{% assign urls = "/portfolio/smart-inhaler/,/portfolio/airclicker-airpen/,/portfolio/daily-hanzi-wallpaper/,/portfolio/desk-clock/,/portfolio/personal-finance-tracker/,/portfolio/electronics-experiments/" | split: "," %}
+{% assign urls = "/portfolio/mini-ai-chatbot/,/portfolio/smart-inhaler/,/portfolio/airclicker-airpen/,/portfolio/daily-hanzi-wallpaper/,/portfolio/desk-clock/,/portfolio/personal-finance-tracker/,/portfolio/electronics-experiments/" | split: "," %}
 <div class="project-grid">
 {% for u in urls %}{% for post in site.portfolio %}{% if post.url == u %}{% include project-card.html %}{% endif %}{% endfor %}{% endfor %}
 </div>

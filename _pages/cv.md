@@ -71,6 +71,7 @@ De La Salle University, Philippines, May to July 2023
 - [Daily Hanzi Wallpaper](/portfolio/daily-hanzi-wallpaper/)
 - [Animated Desk Clock](/portfolio/desk-clock/)
 - [Personal Finance Tracker](/portfolio/personal-finance-tracker/)
+- [Mini AI Chatbot](/portfolio/mini-ai-chatbot/)
 - [Electronics Experiments](/portfolio/electronics-experiments/)
 
 ## Publications
