@@ -23,18 +23,18 @@ author_profile: true
 <h2>Projects I led</h2><hr />
 {% assign urls = "/portfolio/omnisense/,/portfolio/kneesense/,/portfolio/i-tex/,/portfolio/magnified-touch/,/portfolio/vtsync/,/portfolio/keytap/,/portfolio/haplos/,/portfolio/tactisync/,/portfolio/teletex/" | split: "," %}
 <div class="project-grid">
-{% for u in urls %}{% for post in site.portfolio %}{% if post.url == u %}{% include archive-single.html %}{% endif %}{% endfor %}{% endfor %}
+{% for u in urls %}{% for post in site.portfolio %}{% if post.url == u %}{% include project-card.html %}{% endif %}{% endfor %}{% endfor %}
 </div>
 
 <h2>Projects I contributed to</h2><hr />
 {% assign urls = "/portfolio/contact/,/portfolio/cutouch/,/portfolio/sensor-characterization/,/portfolio/music-tactalizer/,/portfolio/palpation-trainer/,/portfolio/grapevision/" | split: "," %}
 <div class="project-grid">
-{% for u in urls %}{% for post in site.portfolio %}{% if post.url == u %}{% include archive-single.html %}{% endif %}{% endfor %}{% endfor %}
+{% for u in urls %}{% for post in site.portfolio %}{% if post.url == u %}{% include project-card.html %}{% endif %}{% endfor %}{% endfor %}
 </div>
 
 <h2>Personal projects</h2><hr />
 {% assign urls = "/portfolio/smart-inhaler/,/portfolio/airclicker-airpen/,/portfolio/daily-hanzi-wallpaper/,/portfolio/desk-clock/,/portfolio/personal-finance-tracker/,/portfolio/electronics-experiments/" | split: "," %}
 <div class="project-grid">
-{% for u in urls %}{% for post in site.portfolio %}{% if post.url == u %}{% include archive-single.html %}{% endif %}{% endfor %}{% endfor %}
+{% for u in urls %}{% for post in site.portfolio %}{% if post.url == u %}{% include project-card.html %}{% endif %}{% endfor %}{% endfor %}
 </div>
 

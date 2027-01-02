@@ -61,7 +61,10 @@
 /* Site look: soft background glow, rounded cards and images, gentle hover lift */
 :root {
   --global-bg-color: #f7fafb;
-  --global-link-color: #1f7a94;
+  --global-link-color: #14596e;
+  --global-link-color-hover: #0b3d4d;
+  --global-link-color-visited: #3f5f7a;
+  --global-text-color-light: #565d62;
   --look-accent: #2aa7c4;
   --look-glow-1: rgba(0, 150, 180, 0.2);
   --look-glow-2: rgba(50, 100, 200, 0.14);
@@ -74,7 +77,8 @@
 html[data-theme="dark"] {
   --global-bg-color: #1a2026;
   --global-border-color: rgba(255, 255, 255, 0.25);
-  --global-link-color: #3dbad6;
+  --global-link-color: #55cbe5;
+  --global-text-color-light: #f3f3f3;
   --global-link-color-hover: #8adbea;
   --look-accent: #2aa7c4;
   --look-glow-1: rgba(0, 150, 180, 0.36);
@@ -87,9 +91,9 @@ html[data-theme="dark"] {
 }
 /* Red-pink palette, chosen with the palette button in the top bar */
 html[data-palette="red"] {
-  --global-base-color: #b3243b;
+  --global-base-color: #a31c33;
   --global-bg-color: #fdf8f9;
-  --global-link-color: #b3243b;
+  --global-link-color: #a31c33;
   --global-link-color-hover: #7d1526;
   --global-link-color-visited: #94324a;
   --look-accent: #d0365a;
@@ -137,7 +141,7 @@ body {
 @keyframes glow-drift-a { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-38vmax, 16vmax, 0) scale(1.15); } }
 @keyframes glow-drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(40vmax, -14vmax, 0) scale(1.1); } }
 @keyframes glow-drift-c { from { transform: translate3d(-20vmax, 10vmax, 0); opacity: 0; } to { transform: translate3d(25vmax, -12vmax, 0); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .glow span::before { animation: none; } .glow .glow__c { display: none; } }
+@media (prefers-reduced-motion: reduce) { .glow span::before { animation: none !important; } .glow .glow__c { display: none; } }
 #main { width: 100%; }
 .sidebar { background-color: transparent; }
 .masthead {
@@ -166,6 +170,13 @@ body {
     border-color: var(--look-accent);
   }
 }
+/* Keep the raised card "hovered" over the strip it just left, so it can't bounce */
+.project-grid .archive__item, .patent-card, .archive > .list__item .archive__item { position: relative; }
+@media (hover: hover) {
+  .project-grid .archive__item:hover::after, .patent-card:hover::after, .archive > .list__item .archive__item:hover::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 7px;
+  }
+}
 .archive__item-title a { text-decoration: none; }
 .archive__item-title a:hover { text-decoration: underline; }
 .page__content img, .patent-card img { border-radius: 10px; }
@@ -173,6 +184,15 @@ body {
   .project-grid .archive__item, .patent-card, .archive > .list__item .archive__item { transition: none; }
   .project-grid .archive__item:hover, .patent-card:hover, .archive > .list__item .archive__item:hover { transform: none; }
 }
+
+/* Reserve the top bar's exact height from the first paint, and keep it the same on every page */
+body { padding-top: 58px; }
+@media (min-width: 768px) { body { padding-top: 65px; } }
+.greedy-nav .visible-links .masthead__menu-item > a { border-bottom: 2px solid transparent; }
+.greedy-nav .visible-links .masthead__menu-item.selected > a { border-bottom-color: var(--global-text-color); }
+.masthead__menu-item--lg a { white-space: nowrap; }
+/* The theme switches clicks off on the current section; project pages need it to go back */
+.masthead__menu-item.selected a { pointer-events: auto; cursor: pointer; }
 
 /* Name on the left of the top bar, menu on the right, whenever every menu item fits */
 .greedy-nav:has(> .greedy-nav__toggle.hidden) .visible-links { width: 100%; }

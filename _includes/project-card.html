@@ -1,0 +1,14 @@
+{%- comment -%}
+  A project card that uses the small copy of its picture in images/thumbs (same name, .webp).
+  When a project picture changes, remake its small copy. Without one, the full picture is used.
+{%- endcomment -%}
+{%- capture card -%}{% include archive-single.html %}{%- endcapture -%}
+{%- assign file = post.excerpt | split: "/images/" | last | split: "'" | first | split: '"' | first -%}
+{%- assign stem = file | split: "." | first -%}
+{%- assign small = "/images/thumbs/" | append: stem | append: ".webp" -%}
+{%- assign found = site.static_files | where: "path", small | first -%}
+{%- if found -%}
+  {%- assign full = "/images/" | append: file -%}
+  {%- assign card = card | replace: full, small -%}
+{%- endif -%}
+{{ card | replace: "<img ", '<img loading="lazy" decoding="async" ' }}
