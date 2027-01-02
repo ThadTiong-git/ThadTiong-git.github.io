@@ -1,15 +1,6 @@
 <!-- Apply the visitor's saved color palette before the page is drawn -->
 <script>
 try { var saved = localStorage.getItem("palette"); if (saved === "red" || saved === "coffee") { document.documentElement.setAttribute("data-palette", saved); } } catch (e) {}
-/* The same for light, dark or a brightness in between (kept in step with setTheme in _main.js) */
-try {
-  var look = document.documentElement, theme = localStorage.getItem("theme"), tone = parseInt(localStorage.getItem("tone"), 10);
-  if (theme !== "dark" && theme !== "light") { theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; tone = NaN; }
-  if (!(tone >= 0 && tone <= 100) || (tone >= 50) !== (theme === "dark")) { tone = theme === "dark" ? 100 : 0; }
-  if (theme === "dark") { look.setAttribute("data-theme", "dark"); }
-  look.classList.toggle("look-dim", tone > 0 && tone < 50);
-  look.style.setProperty("--tone", tone);
-} catch (e) {}
 
 /* Fade the whole page, background glow included, from the old look to the new one.
    Browsers without view transitions, and visitors who ask for less motion, switch at once. */
