@@ -85,6 +85,38 @@ html[data-theme="dark"] {
   --look-line: rgba(255, 255, 255, 0.1);
   --look-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
+/* Red-pink palette, chosen with the palette button in the top bar */
+html[data-palette="red"] {
+  --global-base-color: #b3243b;
+  --global-bg-color: #fdf8f9;
+  --global-link-color: #b3243b;
+  --global-link-color-hover: #7d1526;
+  --global-link-color-visited: #94324a;
+  --look-accent: #d0365a;
+  --look-glow-1: rgba(214, 48, 72, 0.2);
+  --look-glow-2: rgba(150, 50, 110, 0.14);
+  --look-glow-3: rgba(240, 90, 150, 0.18);
+  --look-bar: rgba(253, 248, 249, 0.95);
+  --look-line: rgba(80, 0, 15, 0.12);
+  --look-shadow: 0 10px 28px rgba(90, 20, 35, 0.16);
+}
+html[data-palette="red"][data-theme="dark"] {
+  --global-base-color: #ff8088;
+  --global-bg-color: #1e1a1d;
+  --global-link-color: #ff8088;
+  --global-link-color-hover: #ffb0b3;
+  --global-link-color-visited: #f09aa4;
+  --global-masthead-link-color-hover: #ff8088;
+  --look-accent: #e5485d;
+  --look-glow-1: rgba(205, 35, 60, 0.38);
+  --look-glow-2: rgba(140, 40, 100, 0.32);
+  --look-glow-3: rgba(225, 70, 130, 0.28);
+  --look-bar: rgba(30, 26, 29, 0.95);
+  --look-line: rgba(255, 255, 255, 0.1);
+  --look-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+/* Red version of the TJ badge. Delete this rule once a real profile photo is added. */
+html[data-palette="red"] .author__avatar img { content: url("/images/profile-red.png"); }
 body {
   display: flex;
   flex-direction: column;
@@ -156,3 +188,9 @@ body {
 /* Keep the email address on one line */
 .author__urls a:has(.author__email) { white-space: nowrap; }
 @media (max-width: 924px) { .author__urls { width: max-content; } }
+
+/* Theme and palette buttons side by side */
+#theme-toggle { white-space: nowrap; }
+.greedy-nav .visible-links #theme-toggle > button { display: inline-flex; vertical-align: middle; }
+.greedy-nav .visible-links #theme-toggle > #palette-toggle { margin-left: 0.6rem; }
+@media (min-width: 925px) { .greedy-nav .visible-links a { margin-left: 0.7rem; margin-right: 0.7rem; } }

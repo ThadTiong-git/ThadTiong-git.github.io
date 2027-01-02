@@ -1,3 +1,8 @@
+<!-- Apply the visitor's saved color palette before the page is drawn -->
+<script>
+try { if (localStorage.getItem("palette") === "red") { document.documentElement.setAttribute("data-palette", "red"); } } catch (e) {}
+</script>
+
 {% include base_path %}
 
 <!-- start custom head snippets -->

@@ -31,4 +31,25 @@
 })();
 </script>
 
+<!-- Color palette switch: blue-green (default) or red-pink -->
+<script>
+(function () {
+  var b = document.getElementById("palette-toggle"), root = document.documentElement;
+  if (!b) { return; }
+  function label() {
+    var t = "Switch to the " + (root.getAttribute("data-palette") === "red" ? "blue-green" : "red-pink") + " palette";
+    b.title = t; b.setAttribute("aria-label", t);
+  }
+  b.addEventListener("click", function (e) {
+    /* The surrounding item switches dark and light mode, so keep this click to itself */
+    e.stopPropagation();
+    var red = root.getAttribute("data-palette") !== "red";
+    if (red) { root.setAttribute("data-palette", "red"); } else { root.removeAttribute("data-palette"); }
+    try { localStorage.setItem("palette", red ? "red" : "blue"); } catch (err) {}
+    label();
+  });
+  label();
+})();
+</script>
+
 <!-- end custom footer snippets -->
