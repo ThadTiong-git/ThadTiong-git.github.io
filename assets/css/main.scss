@@ -370,22 +370,66 @@ body { padding-top: 58px; }
 /* Coffee palette, light mode: solid areas are beige with dark text */
 html[data-palette="coffee"]:not([data-theme="dark"]) :is(.ask .ask__q, .ask__form button) { background: #d9c09c; color: #1f1813; }
 
-/* Light and dark mode slider: the knob carries a sun or a moon and glides across the track */
-.greedy-nav .visible-links #theme-toggle > #theme-switch { width: auto; padding: 0.25rem 0; }
-.greedy-nav .visible-links #theme-toggle > #theme-switch::before { display: none; }
+/* Light and dark slider. It can rest anywhere: --tone runs from 0 (light) to 100 (dark).
+   Below 50 the light look dims towards the middle; from 50 up the dark look softens towards it. */
+.theme-slide { position: relative; display: inline-block; vertical-align: middle; margin-left: 0.9rem; }
+.theme-track { --run: 2.5rem; display: block; box-sizing: border-box; width: calc(1.45rem + var(--run)); height: 1.45rem; padding: 2px; border: 1px solid var(--look-accent); border-radius: 999px; background: linear-gradient(90deg, #fff 15%, #8d9194 50%, #16191c 85%); }
+.theme-knob { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: calc(1.45rem - 6px); height: calc(1.45rem - 6px); border: 1px solid var(--global-bg-color); border-radius: 50%; background: var(--global-link-color); color: var(--global-bg-color); font-size: 0.68rem; line-height: 1; transform: translateX(calc(var(--run) * var(--tone, 0) / 100)); }
+html[data-palette="coffee"]:not([data-theme="dark"]) .theme-knob { background: #d9c09c; color: #1f1813; border-color: #1f1813; }
+/* The real slider lies invisibly on top, so dragging, touch and arrow keys all work */
+#theme-slider { position: absolute; inset: -0.35rem 0; z-index: 1; width: 100%; height: calc(100% + 0.7rem); margin: 0; padding: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
+.theme-slide:hover .theme-track, .theme-slide:has(:focus-visible) .theme-track { box-shadow: 0 0 0 2px var(--look-accent); }
+.theme-slide.slides .theme-knob { transition: transform 0.4s ease; }
 @media (max-width: 400px) {
   .greedy-nav .visible-links .masthead__menu-item--lg { padding-right: 0.3rem; }
   .greedy-nav .visible-links .masthead__menu-item--lg a { margin-right: 0.3rem; }
-  .greedy-nav .visible-links #theme-toggle > #theme-switch { margin-left: 0.3rem; }
+  .theme-slide { margin-left: 0.3rem; }
+  .theme-track { --run: 1.700rem; }
   .greedy-nav .visible-links #theme-toggle > #palette-toggle { margin-left: 0.3rem; }
 }
-.theme-track { display: block; box-sizing: border-box; width: 2.6rem; height: 1.45rem; padding: 2px; border: 1px solid var(--look-accent); border-radius: 999px; background: var(--look-card); }
-.theme-knob { display: flex; align-items: center; justify-content: center; width: calc(1.45rem - 6px); height: calc(1.45rem - 6px); border-radius: 50%; background: var(--global-link-color); color: var(--global-bg-color); font-size: 0.68rem; line-height: 1; }
-html[data-theme="dark"] .theme-knob { transform: translateX(1.15rem); }
-html[data-palette="coffee"]:not([data-theme="dark"]) .theme-knob { background: #d9c09c; color: #1f1813; }
-#theme-switch:hover .theme-track { box-shadow: 0 0 0 1px var(--look-accent); }
-#theme-switch.slides .theme-knob { transition: transform 0.4s ease; }
+@media (max-width: 340px) { .theme-track { --run: 1.300rem; } }
 /* During the page fade the knob moves on its own, so it slides instead of fading */
 html.look-fading .theme-knob { view-transition-name: theme-knob; }
 ::view-transition-group(theme-knob) { animation-duration: 0.45s; animation-timing-function: ease-in-out; }
-@media (prefers-reduced-motion: reduce) { #theme-switch.slides .theme-knob { transition: none; } }
+html.look-quick::view-transition-old(root), html.look-quick::view-transition-new(root) { animation-duration: 0.35s; }
+html.look-quick::view-transition-group(theme-knob) { animation-duration: 0.01s; }
+@media (prefers-reduced-motion: reduce) { .theme-slide.slides .theme-knob { transition: none; } }
+@supports (color: color-mix(in srgb, red, blue)) {
+  html {
+    --mid: calc(var(--tone, 0) / 50);
+    --dim: calc(var(--mid) * 30%);
+    --ink: calc(var(--mid) * 60%);
+    --bg-now: color-mix(in srgb, var(--global-bg-color), #000 var(--dim));
+    --bar-now: color-mix(in srgb, var(--look-bar), #000 var(--dim));
+    --card-now: color-mix(in srgb, var(--look-card), #000 calc(var(--mid) * 22%));
+    --text-now: color-mix(in srgb, var(--global-text-color), #000 var(--ink));
+    --text-light-now: color-mix(in srgb, var(--global-text-color-light), #000 var(--ink));
+    --menu-now: color-mix(in srgb, var(--global-masthead-link-color), #000 var(--ink));
+    --link-now: color-mix(in srgb, var(--global-link-color), #000 var(--ink));
+    --link-hover-now: color-mix(in srgb, var(--global-link-color-hover), #000 var(--ink));
+    --link-visited-now: color-mix(in srgb, var(--global-link-color-visited), #000 var(--ink));
+  }
+  html[data-theme="dark"] {
+    --mid: calc((100 - var(--tone, 100)) / 50);
+    --dim: calc(var(--mid) * 15%);
+    --ink: calc(var(--mid) * 45%);
+    --bg-now: color-mix(in srgb, var(--global-bg-color), #fff var(--dim));
+    --bar-now: color-mix(in srgb, var(--look-bar), #fff var(--dim));
+    --card-now: var(--look-card);
+    --text-now: color-mix(in srgb, var(--global-text-color), #fff var(--ink));
+    --text-light-now: color-mix(in srgb, var(--global-text-color-light), #fff var(--ink));
+    --menu-now: color-mix(in srgb, var(--global-masthead-link-color), #fff var(--ink));
+    --link-now: color-mix(in srgb, var(--global-link-color), #fff var(--ink));
+    --link-hover-now: color-mix(in srgb, var(--global-link-color-hover), #fff var(--ink));
+    --link-visited-now: color-mix(in srgb, var(--global-link-color-visited), #fff var(--ink));
+  }
+  html { background-color: var(--bg-now); }
+  body {
+    --global-bg-color: var(--bg-now); --look-bar: var(--bar-now); --look-card: var(--card-now);
+    --global-text-color: var(--text-now); --global-text-color-light: var(--text-light-now); --global-masthead-link-color: var(--menu-now);
+    --global-link-color: var(--link-now); --global-link-color-hover: var(--link-hover-now); --global-link-color-visited: var(--link-visited-now);
+    color: var(--global-text-color);
+  }
+}
+/* Pictures dim along with the light look */
+html.look-dim .page__content img, html.look-dim .archive__item img, html.look-dim .patent-card img, html.look-dim .author__avatar img { filter: brightness(calc(1 - var(--tone, 0) * 0.005)); }

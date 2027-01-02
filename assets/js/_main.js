@@ -25,31 +25,76 @@ function determineComputedTheme() {
   return browserPref ? "dark" : "light";
 }
 
-// Set the theme on page load or when explicitly called. Without an argument the
-// theme is the stored preference or, failing that, the OS/browser preference.
-function setTheme(theme) {
-  const use_theme = theme || determineComputedTheme();
+// Where the light/dark slider rests: 0 is light, 100 is dark, and from 50 up the dark look is used.
+function determineComputedTone() {
+  const theme = determineComputedTheme();
+  const tone = parseInt(localStorage.getItem("tone"), 10);
+  if (localStorage.getItem("theme") === theme && tone >= 0 && tone <= 100 && (tone >= 50) === (theme === "dark")) {
+    return tone;
+  }
+  return theme === "dark" ? 100 : 0;
+}
 
-  if (use_theme === "dark") {
+let themeTone = 0;
+
+// Set the theme on page load or when explicitly called. Without arguments the theme
+// is the stored preference or, failing that, the OS/browser preference.
+function setTheme(theme, tone) {
+  const use_tone = tone !== undefined ? tone : theme ? (theme === "dark" ? 100 : 0) : determineComputedTone();
+  const dark = use_tone >= 50;
+  themeTone = use_tone;
+
+  if (dark) {
     $("html").attr("data-theme", "dark");
     $("#theme-icon").removeClass("fa-sun").addClass("fa-moon");
-  } else if (use_theme === "light") {
+  } else {
     $("html").removeAttr("data-theme");
     $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
   }
-  $("#theme-switch").attr("aria-checked", use_theme === "dark");
+  document.documentElement.style.setProperty("--tone", use_tone);
+  $("html").toggleClass("look-dim", use_tone > 0 && !dark);
+  $("#theme-slider").val(use_tone).attr("aria-valuetext", use_tone === 0 ? "Light" : use_tone === 100 ? "Dark" : dark ? "Softer dark" : "Dimmed light");
 }
 
-// Toggle the theme manually
-function toggleTheme() {
-  const current_theme = $("html").attr("data-theme");
-  const new_theme = current_theme === "dark" ? "light" : "dark";
-  localStorage.setItem("theme", new_theme);
-  $("#theme-switch").addClass("slides");
-  fadeLook(function () {
-    setTheme(new_theme);
-    redrawPlotly();
+// Connect the slider: drag it anywhere, press the track to jump there, or press the knob to switch sides
+function connectThemeSlider() {
+  const slider = document.getElementById("theme-slider");
+  if (!slider) { return; }
+  const box = slider.parentNode;
+  let press = null;
+
+  // Small moves change the page at once; a jump, or a switch between light and dark, fades
+  function go(to, dragging) {
+    const from = themeTone, crossing = (from >= 50) !== (to >= 50);
+    themeTone = to;
+    localStorage.setItem("theme", to >= 50 ? "dark" : "light");
+    localStorage.setItem("tone", to);
+    box.classList.toggle("slides", !dragging);
+    const change = function () { setTheme(null, themeTone); if (crossing) { redrawPlotly(); } };
+    if (!crossing && Math.abs(to - from) <= 15) { change(); return; }
+    document.documentElement.classList.toggle("look-quick", dragging);
+    fadeLook(change);
+  }
+
+  slider.addEventListener("pointerdown", function (e) {
+    const knob = box.querySelector(".theme-knob").getBoundingClientRect();
+    press = { x: e.clientX, from: themeTone, onKnob: e.clientX >= knob.left - 3 && e.clientX <= knob.right + 3, moved: false };
   });
+  slider.addEventListener("pointermove", function (e) {
+    if (press && Math.abs(e.clientX - press.x) > 3) { press.moved = true; }
+  });
+  slider.addEventListener("input", function () {
+    const to = Number(slider.value);
+    // A press on the knob is decided on release, so the page does not twitch first
+    if (press && press.onKnob && !press.moved) { slider.value = themeTone; return; }
+    if (to !== themeTone) { go(to, !!press && press.moved); }
+  });
+  slider.addEventListener("click", function () {
+    if (press && press.onKnob && !press.moved) { go(press.from >= 50 ? 0 : 100, false); }
+    press = null;
+  });
+  slider.addEventListener("pointercancel", function () { press = null; });
+  window.addEventListener("storage", function (e) { if (e.key === "tone") { setTheme(); } });
 }
 
 // Defer the loading of Mermaid to only if there is a field on the page to be rendered
@@ -165,7 +210,7 @@ $(document).ready(function () {
         });
 
   // Enable the theme toggle
-  $('#theme-toggle').on('click', toggleTheme);
+  connectThemeSlider();
 
   // Enable the sticky footer
   var bumpIt = function () {
