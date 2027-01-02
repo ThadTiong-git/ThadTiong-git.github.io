@@ -1,6 +1,17 @@
 <!-- Apply the visitor's saved color palette before the page is drawn -->
 <script>
 try { if (localStorage.getItem("palette") === "red") { document.documentElement.setAttribute("data-palette", "red"); } } catch (e) {}
+
+/* Fade the whole page, background glow included, from the old look to the new one.
+   Browsers without view transitions, and visitors who ask for less motion, switch at once. */
+window.fadeLook = function (change) {
+  var root = document.documentElement;
+  if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { change(); return; }
+  root.classList.add("look-fading");
+  var fade = window.lookFade = document.startViewTransition(change);
+  fade.ready.catch(function () {});
+  fade.finished.finally(function () { if (window.lookFade === fade) { root.classList.remove("look-fading"); } });
+};
 </script>
 
 {% include base_path %}

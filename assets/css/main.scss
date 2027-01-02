@@ -141,6 +141,10 @@ body {
 @keyframes glow-drift-a { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-38vmax, 16vmax, 0) scale(1.15); } }
 @keyframes glow-drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(40vmax, -14vmax, 0) scale(1.1); } }
 @keyframes glow-drift-c { from { transform: translate3d(-20vmax, 10vmax, 0); opacity: 0; } to { transform: translate3d(25vmax, -12vmax, 0); opacity: 1; } }
+/* Gradual change between palettes and between dark and light mode (see fadeLook in head/custom.html) */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.9s; animation-timing-function: ease-in-out; }
+html.look-fading *, html.look-fading *::before, html.look-fading *::after { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .glow span::before { animation: none !important; } .glow .glow__c { display: none; } }
 #main { width: 100%; }
 .sidebar { background-color: transparent; }

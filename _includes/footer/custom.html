@@ -44,11 +44,15 @@
     /* The surrounding item switches dark and light mode, so keep this click to itself */
     e.stopPropagation();
     var red = root.getAttribute("data-palette") !== "red";
-    if (red) { root.setAttribute("data-palette", "red"); } else { root.removeAttribute("data-palette"); }
     try { localStorage.setItem("palette", red ? "red" : "blue"); } catch (err) {}
-    label();
+    fadeLook(function () {
+      if (red) { root.setAttribute("data-palette", "red"); } else { root.removeAttribute("data-palette"); }
+      label();
+    });
   });
   label();
+  /* Have the other palette's picture ready so it fades in with everything else */
+  window.addEventListener("load", function () { window.lookPicture = new Image(); window.lookPicture.src = "/images/profile-red.png"; });
 })();
 </script>
 

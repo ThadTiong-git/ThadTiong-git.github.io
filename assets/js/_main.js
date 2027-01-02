@@ -44,8 +44,10 @@ function toggleTheme() {
   const current_theme = $("html").attr("data-theme");
   const new_theme = current_theme === "dark" ? "light" : "dark";
   localStorage.setItem("theme", new_theme);
-  setTheme(new_theme);
-  redrawPlotly();
+  fadeLook(function () {
+    setTheme(new_theme);
+    redrawPlotly();
+  });
 }
 
 // Defer the loading of Mermaid to only if there is a field on the page to be rendered
@@ -156,7 +158,7 @@ $(document).ready(function () {
   window.matchMedia('(prefers-color-scheme: dark)')
         .addEventListener("change", (e) => {
           if (!localStorage.getItem("theme")) {
-            setTheme(e.matches ? "dark" : "light");
+            fadeLook(() => setTheme(e.matches ? "dark" : "light"));
           }
         });
 
