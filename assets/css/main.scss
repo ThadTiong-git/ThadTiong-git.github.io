@@ -271,3 +271,59 @@ body { padding-top: 58px; }
   .page__content .flow--row > li { margin: 0; padding: 0.7em 0.6em; }
   .page__content .flow--row > li:not(:last-child)::after { content: "\2192"; top: 0; bottom: 0; left: 100%; right: auto; display: flex; align-items: center; justify-content: center; width: 30px; height: auto; }
 }
+
+/* Adaptive layout: everything follows the width and height of the window, not a few fixed sizes.
+   --wide is the width of the page column; the top bar, page, footer and chat window share it. */
+:root { --wide: 100vw; }
+@media (min-width: 1280px) { :root { --wide: 1280px; } }
+@media (min-width: 1600px) {
+  :root { --wide: clamp(71rem, 74vw, 82rem); }
+  /* Larger text on large screens, held back when the screen is wide but not tall */
+  html { font-size: clamp(18px, min(calc(0.5vw + 10px), 2vh), 26px); }
+}
+@media (min-width: 925px) {
+  #main, .masthead__inner-wrap, .page__footer footer { max-width: min(100%, var(--wide)); }
+  body { padding-top: 3.62rem !important; } /* the menu script measures the bar mid-change after a resize */
+  .sidebar { position: fixed; bottom: 0; width: 8.35rem; max-width: none; height: auto; margin-top: 0; padding-top: 3.9rem; overflow-y: auto; }
+  .sidebar .author__avatar img { max-width: 4rem; }
+  .sidebar .author__name { font-size: 0.945rem; }
+  .sidebar .author__urls li, .sidebar .author__urls a { font-size: 0.667rem; }
+  .sidebar .author__urls .author__email, .sidebar .author__email { font-size: 0.611rem; }
+  .archive, .page { width: calc(100% - 9.75rem); }
+}
+/* Very long lines are hard to read, so text stops growing on very wide screens */
+@media (min-width: 1600px) { .page__content > p, .page__content > ul, .archive > p, .archive > ul { max-width: 64rem; } }
+
+/* Cards: one per row on phones, two on most screens, three when the screen is very wide or wide and short */
+.project-grid { grid-template-columns: repeat(var(--cards, 1), minmax(0, 1fr)); }
+@media (min-width: 560px) { :root { --cards: 2; } .patent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 2000px), (min-width: 1100px) and (max-height: 620px) { :root { --cards: 3; } }
+
+/* Keep whole pictures in view on wide, short windows */
+@media (min-aspect-ratio: 4/3) {
+  .page__content > p > img { width: auto; max-height: max(260px, 84vh); }
+  .patent-card img { max-height: max(260px, min(24.5rem, 75vh)); }
+}
+@media (min-width: 925px) and (max-width: 1099px) {
+  .page__content .flow--row { display: block; max-width: 640px; }
+  .page__content .flow--row > li { margin-bottom: 30px; padding: 0.7em 1em; }
+  .page__content .flow--row > li:last-child { margin-bottom: 0; }
+  .page__content .flow--row > li:not(:last-child)::after { content: "\2193"; display: block; top: calc(100% + 1px); right: 0; bottom: auto; left: 0; width: auto; height: 30px; }
+}
+
+/* Chat window: sits at the page column's edge and grows with the text */
+@media (min-width: 600px) { .ask { left: max(12px, calc((100vw - var(--wide)) / 2)); width: min(max(20.6rem, 370px), calc(100vw - 24px)); height: min(34rem, calc(100vh - 90px)); height: min(34rem, calc(100dvh - 90px)); } }
+/* Short windows, such as a phone on its side: wider chat, one row of suggestions, more room for messages */
+@media (max-height: 620px) {
+  .ask { bottom: 8px; width: min(38rem, calc(100vw - 16px)); height: calc(100vh - 16px); height: calc(100dvh - 16px); }
+  .ask__head { padding-top: 0.1em; padding-bottom: 0.1em; }
+  .ask__chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.5em; }
+  .ask__chips button { flex: none; }
+  .ask__form { padding-top: 0.4em; }
+  .ask .ask__note { padding-bottom: 0.4em; font-size: 0.78em; line-height: 1.35; }
+}
+/* The top bar scrolls away on a phone held sideways, where it would cover a sixth of the screen */
+@media (max-width: 924px) and (max-height: 450px) { .masthead { position: absolute; } }
+
+/* Long words wrap instead of widening the page on very small phones */
+.archive__item { overflow-wrap: anywhere; }
