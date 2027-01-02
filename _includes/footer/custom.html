@@ -3,25 +3,31 @@
 <!-- Support for MathJax -->
 <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script>
 
-<!-- Background glow that drifts as the page scrolls -->
+<!-- Background glow: follows the scroll smoothly; the slow drift itself is in main.scss -->
 <script>
 (function () {
-  var a = document.querySelector(".glow__a"), b = document.querySelector(".glow__b"), c = document.querySelector(".glow__c");
-  if (!a || !b || !c || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
-  var y = window.scrollY, busy = false;
-  function draw() {
-    var gap = window.scrollY - y;
-    y = Math.abs(gap) < 0.5 ? window.scrollY : y + gap * 0.12;
-    a.style.transform = "translate3d(" + (-35 * (1 - Math.cos(y / 600))) + "vw," + (30 * Math.sin(y / 800)) + "vh,0)";
-    b.style.transform = "translate3d(" + (30 * (1 - Math.cos(y / 700))) + "vw," + (-35 * Math.sin(y / 900)) + "vh,0)";
-    c.style.transform = "translate3d(" + (25 * Math.sin(y / 500)) + "vw," + (-15 * Math.sin(y / 650)) + "vh,0)";
-    c.style.opacity = 0.5 - 0.5 * Math.cos(y / 750);
-    busy = y !== window.scrollY;
-    if (busy) { requestAnimationFrame(draw); }
+  var glow = document.querySelector(".glow");
+  if (!glow || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+  var s = glow.children, y = window.scrollY, last = 0, busy = false;
+  /* Tie the drift to the clock so it carries on between pages instead of restarting */
+  glow.style.setProperty("--glow-delay", -(Date.now() / 1000 % 5544) + "s");
+  function place() {
+    s[0].style.transform = "translate3d(" + (-10 * Math.sin(y / 1400)) + "vw," + (14 * Math.sin(y / 1100)) + "vh,0)";
+    s[1].style.transform = "translate3d(" + (10 * Math.sin(y / 1300)) + "vw," + (-16 * Math.sin(y / 1200)) + "vh,0)";
+    s[2].style.transform = "translate3d(" + (12 * Math.sin(y / 1000)) + "vw," + (-10 * Math.sin(y / 1500)) + "vh,0)";
   }
-  function start() { if (!busy) { busy = true; requestAnimationFrame(draw); } }
-  window.addEventListener("scroll", start, { passive: true });
-  start();
+  function step(now) {
+    var dt = Math.min(now - last, 50), gap = window.scrollY - y;
+    last = now;
+    y += gap * (1 - Math.exp(-dt / 220));
+    place();
+    busy = Math.abs(gap) > 0.5;
+    if (busy) { requestAnimationFrame(step); }
+  }
+  place();
+  window.addEventListener("scroll", function () {
+    if (!busy) { busy = true; last = performance.now(); requestAnimationFrame(step); }
+  }, { passive: true });
 })();
 </script>
 
