@@ -151,3 +151,7 @@ body {
   .sidebar .author__name-local { display: block; }
   .sidebar .author__email { font-size: 11px; letter-spacing: -0.01em; }
 }
+
+/* Keep the email address on one line */
+.author__urls a:has(.author__email) { white-space: nowrap; }
+@media (max-width: 924px) { .author__urls { width: max-content; } }
