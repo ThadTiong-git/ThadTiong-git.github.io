@@ -1,6 +1,6 @@
 ---
 permalink: /
-title: "Thad Jacob Tiong"
+title: "Thad Jacob Tiong (陳宏榮)"
 author_profile: true
 redirect_from:
   - /about/

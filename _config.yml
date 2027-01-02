@@ -25,6 +25,7 @@ author:
   # Biographic information
   avatar           : "profile.png"
   name             : "Thad Jacob Tiong"
+  name_local       : "陳宏榮"
   pronouns         : # example: "she/her"  
   bio              : "Haptics and tactile sensing researcher"
   location         : "Taichung, Taiwan"
