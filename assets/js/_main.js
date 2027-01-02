@@ -37,6 +37,7 @@ function setTheme(theme) {
     $("html").removeAttr("data-theme");
     $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
   }
+  $("#theme-switch").attr("aria-checked", use_theme === "dark");
 }
 
 // Toggle the theme manually
@@ -44,6 +45,7 @@ function toggleTheme() {
   const current_theme = $("html").attr("data-theme");
   const new_theme = current_theme === "dark" ? "light" : "dark";
   localStorage.setItem("theme", new_theme);
+  $("#theme-switch").addClass("slides");
   fadeLook(function () {
     setTheme(new_theme);
     redrawPlotly();
