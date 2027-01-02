@@ -31,28 +31,33 @@
 })();
 </script>
 
-<!-- Color palette switch: blue-green (default) or red-pink -->
+<!-- Color palette switch: blue-green (default), red-pink or coffee -->
 <script>
 (function () {
   var b = document.getElementById("palette-toggle"), root = document.documentElement;
   if (!b) { return; }
+  /* Each press moves to the next palette. "blue" is the default and needs no attribute. */
+  var order = ["blue", "red", "coffee"], current = root.getAttribute("data-palette") || "blue", names = { blue: "blue-green", red: "red-pink", coffee: "coffee" };
+  function next() { return order[(order.indexOf(current) + 1) % order.length]; }
   function label() {
-    var t = "Switch to the " + (root.getAttribute("data-palette") === "red" ? "blue-green" : "red-pink") + " palette";
+    var t = "Switch to the " + names[next()] + " palette";
     b.title = t; b.setAttribute("aria-label", t);
   }
   b.addEventListener("click", function (e) {
     /* The surrounding item switches dark and light mode, so keep this click to itself */
     e.stopPropagation();
-    var red = root.getAttribute("data-palette") !== "red";
-    try { localStorage.setItem("palette", red ? "red" : "blue"); } catch (err) {}
+    var to = current = next();
+    try { localStorage.setItem("palette", to); } catch (err) {}
     fadeLook(function () {
-      if (red) { root.setAttribute("data-palette", "red"); } else { root.removeAttribute("data-palette"); }
+      if (to === "blue") { root.removeAttribute("data-palette"); } else { root.setAttribute("data-palette", to); }
       label();
     });
   });
   label();
-  /* Have the other palette's picture ready so it fades in with everything else */
-  window.addEventListener("load", function () { window.lookPicture = new Image(); window.lookPicture.src = "/images/profile-red.png"; });
+  /* Have the other palettes' pictures ready so they fade in with everything else */
+  window.addEventListener("load", function () {
+    window.lookPictures = ["red", "coffee"].map(function (n) { var i = new Image(); i.src = "/images/profile-" + n + ".png"; return i; });
+  });
 })();
 </script>
 

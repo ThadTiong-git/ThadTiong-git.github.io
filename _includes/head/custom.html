@@ -1,6 +1,6 @@
 <!-- Apply the visitor's saved color palette before the page is drawn -->
 <script>
-try { if (localStorage.getItem("palette") === "red") { document.documentElement.setAttribute("data-palette", "red"); } } catch (e) {}
+try { var saved = localStorage.getItem("palette"); if (saved === "red" || saved === "coffee") { document.documentElement.setAttribute("data-palette", saved); } } catch (e) {}
 
 /* Fade the whole page, background glow included, from the old look to the new one.
    Browsers without view transitions, and visitors who ask for less motion, switch at once. */
