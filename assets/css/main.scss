@@ -422,3 +422,57 @@ html.look-fading .koi { view-transition-name: var(--koi-name); }
 ::view-transition-old(koi-2) { display: none; }
 ::view-transition-group(koi-3), ::view-transition-new(koi-3) { animation: none; }
 ::view-transition-old(koi-3) { display: none; }
+
+/* The opening of the home page (_includes/story.html, assets/js/story.js). The stage stays in view while the page scrolls past;
+   its last screen sits under the top of the page, so the cup comes to rest beside the text. */
+:root { --cup: #ffffff; }
+html[data-palette="red"] { --cup: #fffaf7; }
+html[data-palette="coffee"] { --cup: #fffaf0; }
+.story { position: relative; z-index: 0; height: 560vh; margin-top: calc(var(--head, 0px) * -1); pointer-events: none; }
+.story[hidden] { display: none; }
+.story-wait #main { visibility: hidden; }
+.story__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.story canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.story-ready #main { position: relative; z-index: 1; margin-top: calc(var(--head, 0px) + var(--gap, 0px) - 100vh); scroll-margin-top: calc(var(--head, 0px) + var(--gap, 0px)); }
+.story section { position: absolute; inset: var(--head, 0px) 0 auto; height: calc(100svh - var(--head, 0px)); }
+.story p, .story h2 { margin: 0; }
+.story a { pointer-events: auto; }
+.story [style*="--x"] { position: absolute; left: var(--x); top: var(--y); will-change: transform, opacity; }
+.story__hello > div { position: absolute; left: 6vw; top: 27%; max-width: 42vw; }
+.story__name { font-size: clamp(2.2rem, min(4.6vw, 9vh), 4.6rem); font-weight: bold; line-height: 1.06; letter-spacing: -0.02em; }
+.story__zh { margin: 0.2em 0 0.7em !important; color: var(--global-link-color); font-size: clamp(1.3rem, 2.2vw, 2.1rem); font-weight: bold; }
+.story__line { max-width: 19em; font-size: clamp(1.15rem, 1.75vw, 1.7rem); line-height: 1.35; }
+.story .story__skip { position: absolute; left: 0; right: 0; bottom: 1.6rem; display: flex; justify-content: center; gap: 1.4rem; font-size: 0.95rem; }
+.story__skip a { font-weight: bold; }
+.story__skip i { display: inline-block; font-style: normal; animation: story-nod 1.8s ease-in-out infinite; }
+@keyframes story-nod { 50% { transform: translateY(5px); } }
+.story .story__title { border: 0; padding: 0; font-size: clamp(1.5rem, 2.6vw, 2.4rem); font-weight: bold; line-height: 1.2; }
+.story__chip { padding: 0.6em 1.15em; border: 1.5px solid var(--look-accent); border-radius: 99px; background: var(--global-bg-color); font-size: clamp(0.92rem, 1.35vw, 1.25rem); font-weight: bold; white-space: nowrap; }
+.story__card { display: block; width: min(24vw, 38vh); padding: 8px 8px 10px; border: 1px solid var(--look-line); border-radius: 16px; background: var(--global-bg-color); box-shadow: var(--look-shadow); color: var(--global-text-color) !important; font-size: 0.85rem; line-height: 1.35; text-decoration: none; }
+.story__card img { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 8px; border-radius: 10px; background: #fff; object-fit: contain; }
+.story__card b { display: block; color: var(--global-link-color); font-size: 1.05rem; }
+.story__num { font-size: clamp(1rem, 1.5vw, 1.4rem); text-align: center; }
+.story__num b { display: block; min-width: 1.2em; color: var(--global-link-color); font-size: clamp(3.2rem, min(7.4vw, 15vh), 7rem); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; line-height: 1; }
+.cup-rest { float: right; width: min(36%, 26rem); aspect-ratio: 1.42; margin: -3.2rem 0 0 1.5rem; }
+/* The fish of the page and the left panel wait until the opening is over */
+.story-on .koi { opacity: 0 !important; visibility: hidden; }
+.sidebar { transition: opacity 0.4s; }
+.story-on .sidebar { opacity: 0; visibility: hidden; }
+@media (max-aspect-ratio: 4/5) {
+  .story [style*="--x"] { left: var(--px); top: var(--py); }
+  .story__hello > div { top: 5%; right: 6vw; max-width: none; }
+  .story .story__skip { bottom: 5.2rem; }
+  .story__card { width: 42vw; } .story__card span { display: none; }
+  .cup-rest { float: none; width: 100%; height: 12rem; aspect-ratio: auto; margin: 0 0 0.5rem; }
+}
+/* Short screens: smaller labels and cards, so nothing touches the chat button */
+@media (max-aspect-ratio: 4/5) and (max-height: 700px) {
+  .story__chip { padding: 0.35em 0.8em; font-size: 0.78rem; }
+  .story__card { width: 33vw; padding: 5px 5px 6px; } .story__card b { font-size: 0.74rem; white-space: nowrap; } .story__card img { margin-bottom: 4px; }
+}
+@media (min-aspect-ratio: 4/5) and (max-height: 700px) { .story__card span { display: none; } }
+/* Less motion, a very low window or no 3D: one still picture, then the page */
+.story-still .story { height: 100vh; }
+.story-still #main { margin-top: var(--gap, 0px); }
+.story-still :is(.cup-rest, .story__skip span) { display: none; }
+@media print { .story, .cup-rest { display: none; } .story-ready #main { margin-top: 0; } }

@@ -1,0 +1,36 @@
+<!-- The opening of the home page: coffee cup and koi, moved by scrolling (assets/js/story.js, main.scss). Without JavaScript the page starts as usual. -->
+<div id="story" class="story" hidden>
+  <div class="story__stage">
+    <canvas aria-hidden="true"></canvas>
+    <section class="story__hello">
+      <div data-in="up"><p class="story__name">Thad Jacob Tiong</p><p class="story__zh" lang="zh-Hant">陳宏榮</p><p class="story__line">Creative Technology for Human Computer Interactions</p></div>
+      <p class="story__skip" data-in="up"><span>Scroll to stir <i aria-hidden="true">↓</i></span><a href="#main">Skip to projects</a></p>
+    </section>
+    <section>
+      <h2 class="story__title" data-in="up" style="--x:6%;--y:7%;--px:6%;--py:3%">What I care about</h2>
+      <span class="story__chip" data-in="pop" style="--x:8%;--y:30%;--px:6%;--py:13%">Haptics</span>
+      <span class="story__chip" data-in="pop" style="--x:72%;--y:20%;--px:6%;--py:21%">Human experience technology</span>
+      <span class="story__chip" data-in="pop" style="--x:10%;--y:52%;--px:50%;--py:13%">Tactile sensing</span>
+      <span class="story__chip" data-in="pop" style="--x:80%;--y:45%;--px:8%;--py:80%">R&amp;D</span>
+      <span class="story__chip" data-in="pop" style="--x:7%;--y:74%;--px:30%;--py:87%">Design Engineering</span>
+      <span class="story__chip" data-in="pop" style="--x:74%;--y:70%;--px:44%;--py:72%">Concept to prototype</span>
+    </section>
+    <section aria-hidden="true">
+      <p class="story__title" data-in="up" style="--x:6%;--y:7%;--px:6%;--py:3%">Projects I led</p>
+      <a class="story__card" data-in="left" tabindex="-1" href="{{ base_path }}/portfolio/omnisense/" style="--x:5%;--y:15%;--px:5%;--py:12%"><img src="{{ base_path }}/images/omnisense-modalities-small.jpg" alt="" width="720" height="405" decoding="async"><b>OmniSense</b><span>Captures force, texture and temperature.</span></a>
+      <a class="story__card" data-in="right" tabindex="-1" href="{{ base_path }}/portfolio/i-tex/" style="--x:71%;--y:15%;--px:53%;--py:12%"><img src="{{ base_path }}/images/itex-overview-small.jpg" alt="" width="720" height="405" decoding="async"><b>i-Tex</b><span>Senses textiles by touch and vibration.</span></a>
+      <a class="story__card" data-in="left" tabindex="-1" href="{{ base_path }}/portfolio/kneesense/" style="--x:5%;--y:53%;--px:5%;--py:69%"><img src="{{ base_path }}/images/kneesense-overview-small.jpg" alt="" width="720" height="405" decoding="async"><b>KneeSense</b><span>Estimates knee angle from tactile images.</span></a>
+      <a class="story__card" data-in="right" tabindex="-1" href="{{ base_path }}/portfolio/magnified-touch/" style="--x:71%;--y:53%;--px:53%;--py:69%"><img src="{{ base_path }}/images/magnified-touch-overview-small.jpg" alt="" width="720" height="405" decoding="async"><b>Magnified Touch</b><span>Helps a tactile sensor tell force levels apart.</span></a>
+    </section>
+    <section aria-hidden="true">
+      <p class="story__num" data-in="up" style="--x:9%;--y:37%;--px:9%;--py:5%"><b data-to="15">15</b>publications</p>
+      <p class="story__num" data-in="up" style="--x:81%;--y:16%;--px:66%;--py:5%"><b data-to="9">9</b>awards</p>
+      <p class="story__num" data-in="up" style="--x:78%;--y:58%;--px:31%;--py:80%"><b data-to="2">2</b>granted patents</p>
+    </section>
+  </div>
+</div>
+<script>
+/* Keep the page hidden for a moment so it does not flash before the opening. It always comes back, even if the opening fails to load */
+(function (c) { c.add("story-wait"); setTimeout(function () { c.remove("story-wait"); }, 3000); })(document.documentElement.classList);
+</script>
+<script defer onerror="document.documentElement.classList.remove('story-wait')" src="{{ base_path }}/assets/js/story.js?v={{ site.time | date: '%s' }}"></script>
