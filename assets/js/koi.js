@@ -30,8 +30,9 @@
   function words() { button.classList.toggle("pond--quiet", window.scrollY > 120); }
   window.addEventListener("scroll", words, { passive: true }); words();
 
-  var calm = window.matchMedia("(prefers-reduced-motion: reduce)"), wide = window.matchMedia("(min-width: 768px)");
-  var HALF = 20, CELL = 16, MANY = 3, SIZES = [1, 0.84, 0.7];
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)"), small = window.matchMedia("(max-width: 767px)");
+  /* On a phone there is one smaller koi: it fades while the page scrolls, swipes scroll through it, and a tap opens the chat */
+  var CELL = 16, moving = 0, MANY = 3, SIZES = [1, 0.84, 0.7];
   var school = [], clock = 0, last = 0, running = false, mouse = null, kept = [];
   try { kept = JSON.parse(sessionStorage.getItem("koi")) || []; } catch (e) { kept = []; }
 
@@ -62,7 +63,7 @@
   /* ---- One koi ---- */
   function Koi(n) {
     var me = this, was = kept[n], W = window.innerWidth, H = window.innerHeight;
-    me.n = n; me.size = SIZES[n]; me.turn = was ? was[2] : Math.PI;
+    me.n = n; me.size = small.matches ? 0.6 : SIZES[n]; me.turn = was ? was[2] : Math.PI;
     me.x = was ? was[0] * W : W * [0.8, 0.5, 0.95][n]; me.y = was ? was[1] * H : H * [0.75, 0.9, 0.3][n];
     /* A new koi appears in open water, away from the others */
     for (var i = 0, best = -1; !was && i < 80; i++) {
@@ -99,12 +100,12 @@
   /* Finding a way: a coarse grid where taken cells cost a lot, so the koi goes around when it can */
   Koi.prototype.plan = function () {
     survey();
-    var me = this, shy = me.shy, path = me.path = [], others = school.filter(function (f) { return f !== me && !f.leaving; }), W = window.innerWidth, H = window.innerHeight, nx = Math.ceil(W / CELL), ny = Math.ceil(H / CELL), n = nx * ny, cost = new Float32Array(n).fill(1), i, x, y;
+    var me = this, half = small.matches ? 12 : 20, shy = me.shy, path = me.path = [], others = school.filter(function (f) { return f !== me && !f.leaving; }), W = window.innerWidth, H = window.innerHeight, nx = Math.ceil(W / CELL), ny = Math.ceil(H / CELL), n = nx * ny, cost = new Float32Array(n).fill(1), i, x, y;
     function fill(r, pad, c) {
       var x0 = Math.max(0, Math.floor((r[0] - pad) / CELL + 0.5)), x1 = Math.min(nx - 1, Math.floor((r[2] + pad) / CELL - 0.5)), y0 = Math.max(0, Math.floor((r[1] - pad) / CELL + 0.5)), y1 = Math.min(ny - 1, Math.floor((r[3] + pad) / CELL - 0.5));
       for (y = y0; y <= y1; y++) { for (x = x0; x <= x1; x++) { if (cost[y * nx + x] < c) { cost[y * nx + x] = c; } } }
     }
-    busy.forEach(function (r) { fill(r, HALF + 14, 2); }); busy.forEach(function (r) { fill(r, HALF, 40); });
+    busy.forEach(function (r) { fill(r, half + 14, 2); }); busy.forEach(function (r) { fill(r, half, 40); });
     if (shy && clock < shy[2]) { fill([shy[0] - 190, shy[1] - 190, shy[0] + 190, shy[1] + 190], 0, 9); }
     for (i = 0; i < n; i++) { x = i % nx; y = (i / nx) | 0; if (x < 2 || y < 2 || x > nx - 3 || y > ny - 3) { cost[i] = Math.max(cost[i], 40); } }
     /* Cheapest way from here to everywhere (Dijkstra with cost buckets) */
@@ -156,13 +157,13 @@
     } else { me.vx *= 0.9; me.vy *= 0.9; }
     speed = Math.hypot(me.vx, me.vy);
     if (speed > 2) { var a = Math.atan2(me.vy, me.vx) - me.turn; a = Math.atan2(Math.sin(a), Math.cos(a)); me.turn += a * Math.min(1, dt * 3.4); }
-    /* Four times a second: is the koi on top of something? Then it dives until it is clear again */
+    /* Ten times a second: is the koi on top of something, or about to be? Then it dives until it is clear again */
     if (clock > me.look) {
-      me.look = clock + 0.25; var c = Math.cos(me.turn) * 26, s = Math.sin(me.turn) * 26;
-      var hit = !me.held && (covers(me.x, me.y, 15) || covers(me.x + c, me.y + s, 8) || covers(me.x - c, me.y - s, 8));
+      me.look = clock + 0.1; var reach = small.matches ? 16 : 26, pad = small.matches ? 9 : 15, c = Math.cos(me.turn) * reach, s = Math.sin(me.turn) * reach;
+      var hit = !me.held && (covers(me.x, me.y, pad) || covers(me.x + c, me.y + s, pad / 2) || covers(me.x - c, me.y - s, pad / 2) || covers(me.x + c + me.vx * 0.35, me.y + s + me.vy * 0.35, 1));
       /* Dive at once, but come up only after staying clear for a moment, so it never flickers at the edge of a line */
       if (hit) { me.clear = clock; }
-      me.over = !me.held && (hit || clock - me.clear < 0.6);
+      me.over = !me.held && (hit || (small.matches && clock < moving) || clock - me.clear < 0.6);
       if (me.over && !me.path.length) { me.rest = 0; }
       me.el.classList.toggle("koi--deep", me.over || me.leaving);
     }
@@ -185,8 +186,8 @@
     el.addEventListener("pointermove", function (e) {
       var h = me.held;
       if (!h) { return; }
-      if (Math.hypot(e.clientX - h.x, e.clientY - h.y) > 5) { h.moved = true; }
-      if (!h.moved) { return; }
+      if (Math.hypot(e.clientX - h.x, e.clientY - h.y) > (small.matches ? 10 : 5)) { h.moved = true; }
+      if (!h.moved || small.matches) { return; }
       var x = e.clientX + h.dx, y = e.clientY + h.dy;
       me.vx = me.vx * 0.7 + (x - me.x) * 8; me.vy = me.vy * 0.7 + (y - me.y) * 8; me.x = x; me.y = y;
     });
@@ -194,7 +195,7 @@
       var h = me.held;
       if (!h) { return; }
       me.held = null; el.classList.remove("koi--held");
-      if (!h.moved) { if (e.type === "pointerup") { button.click(); } return; }
+      if (!h.moved || small.matches) { if (!h.moved && e.type === "pointerup") { button.click(); } return; }
       /* Keep away from where it was in the visitor's way for the next minute */
       me.shy = [h.from[0], h.from[1], clock + 60]; me.vx = Math.cos(me.turn) * 60; me.vy = Math.sin(me.turn) * 60; me.dash = 1; me.plan();
     }
@@ -216,9 +217,11 @@
   /* ---- When the page moves or changes ---- */
   var later;
   function again(ms) { clearTimeout(later); later = setTimeout(function () { if (running) { school.forEach(function (f) { if (!f.held) { f.plan(); } }); } }, ms); }
-  window.addEventListener("scroll", function () { if (running) { survey(); school.forEach(function (f) { f.look = 0; }); again(160); } }, { passive: true });
+  window.addEventListener("scroll", function () { if (running) { moving = clock + 0.35; survey(); school.forEach(function (f) { f.look = 0; }); again(160); } }, { passive: true });
   function forget() { still = null; again(200); }
-  window.addEventListener("resize", forget); window.addEventListener("load", forget);
+  /* A phone hides and shows its address bar while scrolling; only a new width moves the text */
+  var width = window.innerWidth;
+  window.addEventListener("resize", function () { if (window.innerWidth === width) { again(200); return; } width = window.innerWidth; forget(); }); window.addEventListener("load", forget);
   if (window.ResizeObserver && document.getElementById("main")) { new ResizeObserver(forget).observe(document.getElementById("main")); }
   new MutationObserver(function () { again(350); }).observe(button, { attributes: true, attributeFilter: ["aria-expanded"] });
   window.addEventListener("pagehide", function () {
@@ -228,11 +231,12 @@
   /* ---- How many: none, one or several ---- */
   var count = 1, names = { 0: "no fish", 1: "one fish", 3: "several fish" };
   try { var saved = localStorage.getItem("koi"); if (saved !== null && names[saved]) { count = +saved; } } catch (e) { /* private mode */ }
-  function next() { return count === 0 ? 1 : count === 1 ? MANY : 0; }
+  function shown() { return small.matches ? Math.min(count, 1) : count; }
+  function next() { return count === 0 ? 1 : count === 1 && !small.matches ? MANY : 0; }
   function decide() {
-    var want = wide.matches && !calm.matches ? count : 0, here;
+    var want = calm.matches ? 0 : shown(), here;
     if (want) { survey(); }
-    school.forEach(function (f) { f.leaving = f.n >= want; });
+    school.forEach(function (f) { f.leaving = f.n >= want; f.size = small.matches ? 0.6 : SIZES[f.n]; });
     here = school.map(function (f) { return f.n; });
     for (var n = 0; n < want; n++) { if (here.indexOf(n) < 0) { school.push(new Koi(n)); } }
     kept = [];
@@ -241,10 +245,10 @@
       requestAnimationFrame(step);
     }
     if (chooser) {
-      chooser.setAttribute("data-count", count); chooser.setAttribute("aria-label", "Fish: " + names[count] + ". Switch to " + names[next()]); chooser.title = "Switch to " + names[next()];
+      chooser.setAttribute("data-count", shown()); chooser.setAttribute("aria-label", "Fish: " + names[shown()] + ". Switch to " + names[next()]); chooser.title = "Switch to " + names[next()];
     }
   }
   if (chooser) { chooser.addEventListener("click", function () { count = next(); try { localStorage.setItem("koi", count); } catch (e) { /* private mode */ } decide(); }); }
-  [calm, wide].forEach(function (m) { m.addEventListener("change", decide); });
+  [calm, small].forEach(function (m) { m.addEventListener("change", decide); });
   decide();
 })();

@@ -403,13 +403,16 @@ html[data-palette="coffee"] { --koi-a: #c99d66; --koi-b: #8f6a41; --koi-c: #fdf4
   .page__footer footer { padding-bottom: 4.5rem; }
 }
 @media print { .koi, .pond { display: none; } }
-/* The fish button: the number shows how many. It appears only where the koi can swim */
+/* The fish button: the number shows how many. Hidden for visitors who asked for less motion, as they see no koi */
 .greedy-nav .visible-links #theme-toggle > #koi-toggle { position: relative; margin: 0 0.4rem 0 0.6rem; }
 #koi-toggle svg { flex: none; width: 1.7rem; height: 1.7rem; margin: -0.35rem 0; overflow: visible; }
 #koi-toggle .koi-edge { stroke-width: 3; }
 #koi-toggle[data-count="0"] svg { opacity: 0.6; filter: grayscale(1); }
 #koi-toggle::after { content: attr(data-count); position: absolute; right: -0.5em; bottom: 0; font: bold 0.62rem/1 Roboto, sans-serif; }
-@media (max-width: 767px), (prefers-reduced-motion: reduce) { .greedy-nav .visible-links #theme-toggle > #koi-toggle { display: none; } }
+@media (prefers-reduced-motion: reduce) { .greedy-nav .visible-links #theme-toggle > #koi-toggle { display: none; } }
+@media (max-width: 400px) { .greedy-nav .visible-links #theme-toggle > #koi-toggle { margin: 0 0.3rem; } }
+/* On a phone a swipe that starts on the koi scrolls the page */
+@media (max-width: 767px) { .koi-grip { touch-action: manipulation; } }
 /* While the page fades to new colors, the koi stay out of the picture that fades, so they keep swimming and recolor on their own */
 .koi path { transition: fill 0.9s ease-in-out, stroke 0.9s ease-in-out; }
 html.look-fading .koi { view-transition-name: var(--koi-name); }
